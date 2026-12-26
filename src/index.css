@@ -132,4 +132,8 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
+
+  .carousel__track {
+    transition: none;
+  }
 }

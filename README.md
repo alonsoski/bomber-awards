@@ -7,10 +7,14 @@ Página web de los **Bomberitos Awards**: el paseo familiar de Año Nuevo, la ga
 ## Características
 
 - **Cuenta regresiva** en grande al inicio: días, horas, minutos y segundos para el **1 de enero a las 20:00** (hora local del dispositivo).
-- **14 categorías oficiales** de los premios. Por ahora las tarjetas muestran solo la categoría (sin candidatos ni botones de voto).
 - **Diseño responsive** (móvil, tablet y escritorio) con la paleta negro y dorado original.
+- **Logo circular** de Bomberitos Awards (`public/favicon.png`) en el header y el footer.
+- **Sección de la productora AyC** (Alexi y Cristian): logo `public/ayclogo.png`, descripción oficial y carrusel de 3 fotos (`public/ayc1.jpeg`, `ayc2.jpeg`, `ayc3.jpeg`) con flechas, puntos, teclado y swipe.
+- **Créditos**: producción y derechos reservados a nombre de AyC en el footer.
 - **Menú móvil** accesible: se cierra con `Escape` y al pulsar cualquier enlace.
 - **Accesibilidad**: foco visible y resumen de la cuenta regresiva para lectores de pantalla.
+
+> La sección de premios se retiró de la página (revelaba premios sorpresa). El código de categorías y votación quedó en el historial de git.
 
 ## Desarrollo local
 
@@ -30,7 +34,7 @@ npm run preview  # sirve dist/ en http://localhost:4173
 
 | Qué quieres cambiar | Dónde |
 | --- | --- |
-| Lista de categorías e íconos | `src/data/awards.js` |
+| Textos e imágenes de la productora AyC | `src/components/Producer.jsx` |
 | Fecha y hora del contador | `TARGET_DATE` en `src/components/Countdown.jsx` |
 | Colores y tipografía (tokens) | `src/index.css` |
 | Estilos de las secciones | `src/App.css` |
@@ -41,11 +45,13 @@ npm run preview  # sirve dist/ en http://localhost:4173
 
 ```
 .github/workflows/deploy.yml   Despliegue automático a GitHub Pages
-public/favicon.png             Ícono del sitio
+public/favicon.png             Logo de Bomberitos Awards (favicon e ícono circular del header/footer)
+public/ayclogo.png             Logo de la productora AyC
+public/ayc1.jpeg … ayc3.jpeg   Fotos del carrusel de AyC (optimizadas para web)
+originales-ayc/                Fotos originales en alta resolución (ignoradas por git)
 src/
   assets/crest.png             Emblema oficial
-  components/                  Header, Hero, Countdown, InfoStrip, Program, Venue, Awards, Footer, Icon
-  data/awards.js               Categorías oficiales
+  components/                  Header, Hero, Countdown, InfoStrip, Program, Venue, Producer, Footer, Icon
   utils/countdown.js           Cálculo del tiempo restante
   App.jsx                      Composición de la página
   App.css / index.css          Estilos

@@ -5,7 +5,7 @@
 
 ## 1. Resumen
 
-Página web de los **Bomberitos Awards — The Flores Family**: cuenta regresiva, paseo familiar, gala en **Miami Rulo** y lista oficial de premios meme.
+Página web de los **Bomberitos Awards — The Flores Family**: cuenta regresiva, paseo familiar, gala en **Miami Rulo** y sección final de la **productora AyC** (Alexi y Cristian) con carrusel de fotos.
 
 - **Origen:** el diseño original estaba en `code.html` (HTML + Tailwind por CDN). Se rehízo como SPA en **React 19 + Vite 8 con CSS propio** (sin Tailwind), conservando textos, paleta, secciones y el emblema.
 - **Dueño:** José / usuario de GitHub **alonsoski** (habla español; responderle siempre en español).
@@ -14,24 +14,24 @@ Página web de los **Bomberitos Awards — The Flores Family**: cuenta regresiva
 - **Carpeta local:** `C:\Users\Jose\Desktop\pagina awards` (Windows, PowerShell; la ruta tiene un espacio).
 - `code.html` y `screen.png` son las referencias originales y **no deben modificarse**.
 
-## 2. Estado actual (26-dic-2026)
+## 2. Estado actual (26-dic-2026, cierre de sesión)
 
 - La página funciona en local y en GitHub Pages (HTTPS).
 - **Cuenta regresiva** grande como primera pieza visible, apuntando al **1 de enero de 2027 a las 20:00, hora local del dispositivo**.
-- **14 categorías reales** en la sección de premios. Las tarjetas muestran solo `Categoría NN`, un ícono dorado y el título.
-- **Sin candidatos, sin descripciones y sin votación** (desactivada temporalmente a pedido del usuario; el código de votación quedó en el historial de git, ver §7).
-- El contador de la sección dice `14 categorías`; los CTA dicen `Ver Categorías`.
-- El **Programa Oficial** todavía muestra sus tags (`Punto de encuentro puntual`, `Material para memes`, `Discursos de 30 segundos`, `Brindis 00:00`). El usuario dijo «elimina los tags que hay en la parte de abajo por ahora»: se interpretó como los chips de candidatos de los premios. **Pendiente confirmar** si también quería quitar estos tags del programa.
-- Los nombres de las categorías se normalizaron con mayúsculas de título y tildes (el usuario las escribió en minúsculas y sin tildes). **Pendiente confirmar** si prefiere el texto literal original.
-- Hay un archivo **sin trackear** `public/ayclogo.png` (1254×1254, ~1,7 MB, agregado por el usuario el 26-dic ~19:13). No está referenciado en el código ni commiteado. **No borrarlo**; preguntar para qué lo quiere usar antes de integrarlo.
+- **La sección de premios se eliminó a pedido del usuario** (revelaba premios sorpresa): ya no existen `Awards.jsx` ni `src/data/awards.js` ni el ancla `#premios`. Los CTA y enlaces que apuntaban a premios ahora apuntan al itinerario y a la productora. El código viejo de categorías/votación sigue en el historial de git (ver §7).
+- **Logo del título (header)**: se reemplazó el ícono de flama por `public/favicon.png` en un círculo blanco de 40 px (`.header__brand-logo`). El mismo logo en pequeño va en el footer.
+- **Nueva sección `#productora`** (`src/components/Producer.jsx`, componente `Producer`): homenaje/parodia a la productora **AyC (Alexi y Cristian)**, con `public/ayclogo.png` circular, la descripción textual entregada por el usuario (3 párrafos, el último destacado como lema) y un **carrusel** con `ayc1.jpeg`, `ayc2.jpeg`, `ayc3.jpeg` (flechas, puntos, teclado ←/→ y swipe táctil).
+- **Producción y derechos**: el footer dice `Producción: AyC · Alexi y Cristian` y `© {año} AyC · Todos los derechos reservados`; `index.html` lleva `<meta name="author" content="AyC — Alexi y Cristian">`. Cualquier referencia nueva a producción/derechos debe ir a nombre de AyC.
+- **Fotos**: el usuario dejó `ayc1/2/3.jpeg` originales (10–17 MB cada una) en `public/`. Se movieron a `originales-ayc/` (ignorada por git, fuera del deploy) y en `public/` quedaron versiones optimizadas (~930×1400 / 1400×933, 170–190 KB, calidad 84) con los mismos nombres.
+- El **Programa Oficial** todavía muestra sus tags (`Punto de encuentro puntual`, `Material para memes`, `Discursos de 30 segundos`, `Brindis 00:00`). Pendiente confirmar si el usuario quiere quitarlos.
+- El menú de escritorio aparece desde **900px** (antes 768px) porque con los nuevos enlaces no cabía a 768px.
 
 ### Próximos pasos probables
 
-1. El usuario entregue **candidatos reales** (y quizá descripciones) por categoría → mostrarlos y/o reactivar la votación.
-2. Confirmar si se eliminan los tags del Programa Oficial.
-3. Confirmar ortografía/capitalización exacta de las categorías.
-4. Si pide votación **compartida entre dispositivos** (resultados centralizados), hoy no existe backend: los votos eran solo `localStorage` por navegador. Haría falta Supabase/Firebase u otro backend.
-5. Posible uso de `public/ayclogo.png` (¿nuevo logo? todavía no se sabe dónde va).
+1. Confirmar si se eliminan los tags del Programa Oficial.
+2. Si el usuario quiere otra foto o textos en la sección de AyC, editar `PHOTOS` / párrafos en `src/components/Producer.jsx` y reemplazar el archivo en `public/` (idealmente optimizado, ≤ 1600 px de lado mayor).
+3. Si el usuario pide votación **compartida entre dispositivos** (resultados centralizados), hoy no existe backend: los votos eran solo `localStorage` por navegador. Haría falta Supabase/Firebase u otro backend.
+4. Si el usuario quiere recuperar la lista de premios (p. ej. en una página privada), el código está en el historial de git.
 
 ## 3. Stack y comandos
 
@@ -52,31 +52,32 @@ npm run preview   # sirve dist/ en http://localhost:4173 (también en la LAN)
 
 ```
 .github/workflows/deploy.yml   Workflow de GitHub Pages (push a main)
-public/favicon.png             Favicon 64×64 (generado desde el emblema)
-public/ayclogo.png             ⚠️ Sin trackear, agregado por el usuario; propósito desconocido
+public/favicon.png             Logo de Bomberitos Awards 64×64 (header, footer y favicon)
+public/ayclogo.png             Logo circular de la productora AyC (1254×1254, ~1,7 MB)
+public/ayc1.jpeg, ayc2.jpeg, ayc3.jpeg   Fotos optimizadas del carrusel de AyC
+originales-ayc/                Fotos originales en alta resolución (ignorada por git)
 src/
   main.jsx                     Punto de entrada (StrictMode)
-  App.jsx                      Compone Header, Hero, InfoStrip, Program, Venue, Awards, Footer
+  App.jsx                      Compone Header, Hero, InfoStrip, Program, Venue, Producer, Footer
   index.css                    Reset, tokens de color/tipografía, .sr-only, iconos Material Symbols
-  App.css                      Todos los estilos de secciones (mobile-first, breakpoints 640/768/1024px)
-  assets/crest.png             Emblema (extraído del base64 de code.html; ~1 MB)
+  App.css                      Todos los estilos de secciones (mobile-first, breakpoints 640/768/900/1024px)
+  assets/crest.png             Emblema del hero (extraído del base64 de code.html; ~1 MB)
   components/
     Icon.jsx                   <span class="material-symbols-outlined" aria-hidden="true">{name}</span>
-    Header.jsx                 Header sticky; nav escritorio; botón "Ver Categorías"; menú móvil (Escape + click)
-    Hero.jsx                   Contiene <Countdown /> + badge, h1, texto, CTA, emblema y ficha fecha/sede
+    Header.jsx                 Header sticky; logo circular favicon.png; nav escritorio (≥900px); botón "Conoce a AyC"; menú móvil (Escape + click)
+    Hero.jsx                   Contiene <Countdown /> + badge, h1, texto, CTA (Itinerario / Conoce a AyC), emblema y ficha fecha/sede
     Countdown.jsx              Cuenta regresiva (TARGET_DATE, tick cada 1 s)
     InfoStrip.jsx              Franja de 4 datos (Parte I, Parte II, Lugar, Código de vestimenta)
     Program.jsx                Programa Oficial: 2 tarjetas con horario y tags
     Venue.jsx                  Miami Rulo + ficha de acceso
-    Awards.jsx                 Grid de categorías (sin candidatos por ahora)
-    Footer.jsx                 Pie de página
-  data/awards.js               Array de 14 categorías: { id, number, title, icon }
+    Producer.jsx               Productora AyC: logo, descripción y carrusel de 3 fotos
+    Footer.jsx                 Pie de página con créditos de producción y derechos de AyC
   utils/countdown.js           getTimeLeft(target, now) y pad2(value)
 README.md                      Documentación para humanos (español)
 AGENT.md                       Este archivo
 ```
 
-Secciones con id para anclas: `#inicio` (hero, incluye contador), `#paseo-gala`, `#sede`, `#premios`.
+Secciones con id para anclas: `#inicio` (hero, incluye contador), `#paseo-gala`, `#sede`, `#productora`.
 `section[id] { scroll-margin-top: 80px }` compensa el header sticky.
 
 ## 5. Diseño y estilos
@@ -85,7 +86,8 @@ Secciones con id para anclas: `#inicio` (hero, incluye contador), `#paseo-gala`,
 - **Fuentes** (Google Fonts en `index.html`): Plus Jakarta Sans (display/headline/title/body) y Space Grotesk (labels/eyebrows). **Íconos:** Material Symbols Outlined por ligadura (requiere internet; si no carga, se ve el nombre de la ligadura).
 - **Idioma:** `lang="es"`; todo el texto visible en español.
 - **Contenedor:** `.container` máx. 1152px, padding lateral 24px. Tarjetas: `border-radius: 28px`, fondo `rgba(on-surface, 0.03–0.05)`, hover sutil.
-- **Breakpoints:** 640px (botón header, 4 columnas del contador), 768px (nav escritorio, grids de 2 columnas, títulos 36px), 1024px (hero y sede a 12 columnas).
+- **Breakpoints:** 640px (botón header, 4 columnas del contador), 768px (grillas de 2 columnas, títulos 36px), 900px (nav de escritorio visible, se oculta el botón de menú), 1024px (hero, sede y productora a 12 columnas).
+- **Logo del header/footer:** `favicon.png` (64×64) en círculo con `border-radius: 9999px`, `object-fit: cover` y fondo blanco (40 px en header, 28 px en footer). En el header usa ruta `${import.meta.env.BASE_URL}favicon.png` para respetar `base: './'`.
 - **Countdown responsive:** 2×2 en móvil (<640px), 4 columnas ≥640px; dígitos dorados `clamp(56px, 17vw, 84px)` / `clamp(64px, 8.4vw, 112px)`; panel con radial glow dorado y separadores de 1px.
 - El emblema va en un círculo `background: var(--on-surface)` con `object-fit: contain; mix-blend-mode: multiply`.
 - No usar Tailwind; mantener CSS semántico con clases tipo BEM (`.award-card__title`).
@@ -104,7 +106,20 @@ Secciones con id para anclas: `#inicio` (hero, incluye contador), `#paseo-gala`,
 - ⚠️ La gala del sitio es el **31 de diciembre 20:30–00:00**, pero el usuario pidió explícitamente el contador «para el 1 de enero a las 20 horas». **No cambiarlo sin confirmar.**
 - Si el usuario quiere otra fecha/año: editar `TARGET_DATE` (y `TARGET_LABEL`). Tras el 1-ene-2027 20:00 el contador quedará en ceros.
 
-## 7. Categorías y votaciones
+## 7. Productora AyC (sección final) y antiguo sistema de premios
+
+### Productora AyC (`src/components/Producer.jsx`, `#productora`)
+
+- Cabecera: eyebrow `Productora Oficial`, título `AyC · Alexi y Cristian`, lead «La productora independiente detrás de los Bomberitos Awards.»
+- Identidad: `public/ayclogo.png` circular de 88 px + `Productora AyC` + `Alexi y Cristian · Productora oficial`.
+- Descripción (texto literal del usuario, no editar sin que él lo pida):
+  1. «Productora independiente especializada en eventos de alto impacto, presupuestos cuestionables y experiencias inolvidables. Transformamos reuniones familiares en acontecimientos de categoría internacional, combinando profesionalismo, creatividad y una admirable fe en que todo saldrá bien.»
+  2. «Tras una breve pausa institucional —posterior a ciertos desacuerdos durante nuestras celebraciones de Fiestas Patrias—, regresamos con más entusiasmo, nuevas energías y la misma improvisación de siempre.»
+  3. Lema destacado: «La excelencia es nuestra meta; la improvisación, nuestra metodología.»
+- **Carrusel** (`.carousel`): viewport cuadrado 1:1 (máx. 460 px, radius 28 px), track con `translateX(-index * 100%)`, 3 slides con `<figure>` + `img` (`object-fit: cover`; `objectPosition` por foto: ayc1 `50% 22%`, ayc2 `50% 26%`, ayc3 `56% 50%` para que se vean las caras), contador `01 / 03`, flechas laterales, puntos, `aria-live="polite"` con la foto actual, soporte de teclado ←/→ y swipe táctil (umbral 40 px). Sin autoplay. `prefers-reduced-motion` quita la transición.
+- Fotos en `public/ayc1.jpeg` (933×1400), `ayc2.jpeg` (933×1400) y `ayc3.jpeg` (1400×933), ~170–190 KB. Originales (10–17 MB) en `originales-ayc/` (gitignored).
+
+### Antiguo sistema de premios (eliminado de la página el 26-dic-2026)
 
 `src/data/awards.js` — 14 categorías en este orden (los `id` son slugs estables):
 
@@ -188,7 +203,7 @@ Tras el workflow, dar unos segundos y comprobar la URL real (no solo `dist/`): e
   1. `npm run build` sin errores.
   2. En navegador (local o producción): consola sin errores, sin recursos fallidos, `document.documentElement.scrollWidth === clientWidth` en 320, 390, 640, 768, 1024, 1440.
   3. Contador: 4 unidades, baja cada segundo, valores correctos frente a la hora actual, sin desbordes en móvil (2×2) ni escritorio (4 columnas).
-  4. Premios: 14 tarjetas, títulos exactos, sin botones de candidatos, badge `14 categorías`.
+  4. Productora AyC: sección `#productora` visible, logo y 3 fotos cargando, carrusel cambia con flechas/puntos (contador `01 / 03` → `02 / 03` → `03 / 03`, vuelve a empezar), sin sección de premios (`#premios` no existe) y footer con «Producción: AyC» y «© … AyC · Todos los derechos reservados».
   5. Menú móvil: abre con el botón, cierra al pulsar un enlace y con `Escape`; `aria-expanded` correcto.
   6. Si se tocó el despliegue: run de Actions en verde y URL de Pages sirviendo la versión nueva.
 
@@ -196,7 +211,7 @@ Tras el workflow, dar unos segundos y comprobar la URL real (no solo `dist/`): e
 
 - Responder en **español**, claro y conciso; el usuario no programa necesariamente, explicar qué se hizo y cómo verlo.
 - Hacer los cambios, **commit y push a `main`** (despliegue automático) salvo que el usuario pida solo local; verificar el run y el sitio en vivo.
-- No commitear archivos ajenos sin preguntar (p. ej. `public/ayclogo.png`); usar `git add` selectivo si hay archivos sin trackear que no corresponden al cambio.
+- No commitear archivos ajenos sin preguntar; usar `git add` selectivo si hay archivos sin trackear que no corresponden al cambio. `public/ayclogo.png` y `public/ayc*.jpeg` ya fueron integrados y commiteados a pedido del usuario (26-dic-2026).
 - No tocar `code.html` ni `screen.png`. No introducir Tailwind. Mantener el código simple, componentes funcionales y CSS con tokens.
 - Mantener accesibilidad: `aria-pressed` si vuelven los botones de voto, `role="status"` en contadores dinámicos, foco visible, texto alternativo del emblema, `aria-hidden` en íconos decorativos.
 - Antes de inventar contenido (candidatos, descripciones, fechas, textos), preguntar o dejarlo fuera.

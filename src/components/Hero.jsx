@@ -24,12 +24,12 @@ export default function Hero() {
             </p>
 
             <div className="hero__actions">
-              <a href="#premios" className="btn btn--primary">
-                <Icon name="emoji_events" className="btn__icon" />
-                Ver Categorías
-              </a>
-              <a href="#paseo-gala" className="btn btn--ghost">
+              <a href="#paseo-gala" className="btn btn--primary">
+                <Icon name="celebration" className="btn__icon" />
                 Itinerario del Día
+              </a>
+              <a href="#productora" className="btn btn--ghost">
+                Conoce a AyC
               </a>
             </div>
           </div>

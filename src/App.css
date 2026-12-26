@@ -102,9 +102,14 @@
   gap: 12px;
 }
 
-.header__brand-icon {
-  font-size: 20px;
-  color: var(--primary);
+.header__brand-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(242, 202, 80, 0.35);
 }
 
 .header__brand-name {
@@ -130,6 +135,7 @@
   letter-spacing: 0.8px;
   font-weight: 500;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--on-surface-variant);
   transition: color var(--duration-state) var(--ease-state);
 }
@@ -157,6 +163,7 @@
   line-height: 16px;
   letter-spacing: 0.8px;
   font-weight: 500;
+  white-space: nowrap;
   transition:
     background-color var(--duration-state) var(--ease-state),
     color var(--duration-state) var(--ease-state);
@@ -214,13 +221,34 @@
   color: var(--primary);
 }
 
+@media (max-width: 359px) {
+  .header__bar {
+    gap: 12px;
+  }
+
+  .header__brand {
+    gap: 8px;
+  }
+
+  .header__brand-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header__brand-name {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.1px;
+  }
+}
+
 @media (min-width: 640px) {
   .header__vote-btn {
     display: inline-flex;
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .header__nav {
     display: flex;
   }
@@ -606,7 +634,7 @@
 }
 
 /* ==========================================================================
-   Secciones genéricas (Programa y Premios)
+   Secciones genéricas (Programa, Sede y Productora)
    ========================================================================== */
 
 .section {
@@ -875,62 +903,56 @@
 }
 
 /* ==========================================================================
-   Premios y votaciones
+   Productora AyC
    ========================================================================== */
 
-.awards__eyebrow-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.awards__counter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px 12px;
-  border-radius: 9999px;
-  background-color: rgba(var(--on-surface-rgb), 0.06);
-  color: var(--primary);
-  font-family: var(--font-label);
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 1px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.awards__grid {
+.producer__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: stretch;
-  gap: 24px;
+  align-items: center;
+  gap: 40px;
 }
 
-.award-card {
-  height: 100%;
+.producer__copy {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 28px;
-  border-radius: 28px;
-  background-color: rgba(var(--on-surface-rgb), 0.03);
-  transition: background-color var(--duration-state) var(--ease-state);
+  gap: 20px;
 }
 
-.award-card:hover {
-  background-color: rgba(var(--on-surface-rgb), 0.05);
-}
-
-.award-card__header {
+.producer__identity {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 18px;
 }
 
-.award-card__category {
+.producer__logo {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-color: #000000;
+  box-shadow:
+    0 0 0 1px rgba(242, 202, 80, 0.4),
+    0 14px 32px rgba(0, 0, 0, 0.4);
+}
+
+.producer__identity-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.producer__name {
+  font-family: var(--font-headline);
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.producer__byline {
   font-family: var(--font-label);
   font-size: 12px;
   line-height: 16px;
@@ -938,28 +960,169 @@
   font-weight: 500;
   text-transform: uppercase;
   color: var(--primary);
+}
+
+.producer__text {
+  max-width: 65ch;
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--on-surface-variant);
+  text-wrap: pretty;
+}
+
+.producer__motto {
+  padding: 18px 24px;
+  border-left: 2px solid var(--primary);
+  border-radius: 0 20px 20px 0;
+  background-color: rgba(var(--on-surface-rgb), 0.04);
+  font-family: var(--font-title);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--on-surface);
+  text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+  .producer__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  .producer__copy {
+    grid-column: span 7;
+  }
+
+  .carousel {
+    grid-column: span 5;
+  }
+}
+
+/* ==========================================================================
+   Carrusel de fotos (productora AyC)
+   ========================================================================== */
+
+.carousel {
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.carousel__viewport {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: rgba(var(--on-surface-rgb), 0.04);
+  box-shadow:
+    0 0 0 1px rgba(242, 202, 80, 0.18),
+    0 24px 48px rgba(0, 0, 0, 0.35);
+  touch-action: pan-y;
+}
+
+.carousel__track {
+  display: flex;
+  height: 100%;
+  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.carousel__slide {
+  flex: 0 0 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.carousel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.carousel__counter {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background-color: rgba(19, 19, 21, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-label);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 1px;
+  font-weight: 500;
+  color: var(--primary);
   font-variant-numeric: tabular-nums;
 }
 
-.award-card__icon {
-  font-size: 20px;
-  color: var(--primary);
-}
-
-.award-card__title {
-  font-family: var(--font-headline);
-  font-size: 24px;
-  line-height: 32px;
-  letter-spacing: -0.25px;
-  font-weight: 600;
+.carousel__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: rgba(19, 19, 21, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: var(--on-surface);
-  text-wrap: balance;
+  font-size: 24px;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-state) var(--ease-state),
+    color var(--duration-state) var(--ease-state);
 }
 
-@media (min-width: 768px) {
-  .awards__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.carousel__nav:hover {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.carousel__nav--prev {
+  left: 14px;
+}
+
+.carousel__nav--next {
+  right: 14px;
+}
+
+.carousel__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.carousel__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background-color: rgba(var(--on-surface-rgb), 0.22);
+  cursor: pointer;
+  transition:
+    width var(--duration-state) var(--ease-state),
+    background-color var(--duration-state) var(--ease-state);
+}
+
+.carousel__dot:hover {
+  background-color: rgba(var(--on-surface-rgb), 0.45);
+}
+
+.carousel__dot--active {
+  width: 24px;
+  background-color: var(--primary);
 }
 
 /* ==========================================================================
@@ -983,7 +1146,7 @@
 .footer__brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-family: var(--font-label);
   font-size: 12px;
   line-height: 16px;
@@ -992,9 +1155,21 @@
   color: var(--on-surface);
 }
 
-.footer__icon {
-  font-size: 16px;
-  color: var(--primary);
+.footer__logo {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(242, 202, 80, 0.35);
+}
+
+.footer__credits {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
 }
 
 .footer__note {
@@ -1005,10 +1180,20 @@
   font-weight: 500;
   text-transform: uppercase;
   color: var(--outline);
+  text-align: center;
 }
 
 @media (min-width: 640px) {
   .footer__inner {
     flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .footer__credits {
+    align-items: flex-end;
+  }
+
+  .footer__note {
+    text-align: right;
   }
 }

@@ -4,7 +4,7 @@ import Icon from './Icon.jsx';
 const links = [
   { href: '#paseo-gala', label: 'El Paseo y La Gala' },
   { href: '#sede', label: 'Miami Rulo' },
-  { href: '#premios', label: 'Lista de Premios' },
+  { href: '#productora', label: 'Productora AyC' },
 ];
 
 export default function Header() {
@@ -27,7 +27,13 @@ export default function Header() {
     <header className="header">
       <div className="container header__bar">
         <a href="#inicio" className="header__brand" onClick={closeMenu}>
-          <Icon name="local_fire_department" className="header__brand-icon" />
+          <img
+            src={`${import.meta.env.BASE_URL}favicon.png`}
+            alt=""
+            className="header__brand-logo"
+            width="40"
+            height="40"
+          />
           <span className="header__brand-name">Bomberitos Awards</span>
         </a>
 
@@ -40,8 +46,8 @@ export default function Header() {
         </nav>
 
         <div className="header__actions">
-          <a href="#premios" className="header__vote-btn">
-            Ver Categorías
+          <a href="#productora" className="header__vote-btn">
+            Conoce a AyC
           </a>
 
           <button

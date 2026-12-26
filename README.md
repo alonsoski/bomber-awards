@@ -52,6 +52,8 @@ src/
   main.jsx                     Punto de entrada
 index.html
 vite.config.js
+README.md                      Documentación para humanos
+AGENT.md                       Contexto y estado del proyecto para agentes de IA
 ```
 
 ## Despliegue

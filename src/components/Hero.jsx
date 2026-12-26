@@ -26,7 +26,7 @@ export default function Hero() {
             <div className="hero__actions">
               <a href="#premios" className="btn btn--primary">
                 <Icon name="emoji_events" className="btn__icon" />
-                Ver Categorías y Votar
+                Ver Categorías
               </a>
               <a href="#paseo-gala" className="btn btn--ghost">
                 Itinerario del Día

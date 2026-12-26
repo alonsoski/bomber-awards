@@ -912,8 +912,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 12px;
   padding: 28px;
   border-radius: 28px;
   background-color: rgba(var(--on-surface-rgb), 0.03);
@@ -922,12 +921,6 @@
 
 .award-card:hover {
   background-color: rgba(var(--on-surface-rgb), 0.05);
-}
-
-.award-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
 .award-card__header {
@@ -960,45 +953,7 @@
   letter-spacing: -0.25px;
   font-weight: 600;
   color: var(--on-surface);
-}
-
-.award-card__text {
-  font-size: 15px;
-  line-height: 24px;
-  color: var(--on-surface-variant);
-}
-
-.award-card__options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.vote-btn {
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 9999px;
-  background-color: rgba(var(--on-surface-rgb), 0.06);
-  color: var(--on-surface);
-  font-family: var(--font-label);
-  font-size: 12px;
-  line-height: 16px;
-  letter-spacing: 0.8px;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-state) var(--ease-state),
-    color var(--duration-state) var(--ease-state);
-}
-
-.vote-btn:hover {
-  background-color: rgba(var(--on-surface-rgb), 0.12);
-}
-
-.vote-btn--selected,
-.vote-btn--selected:hover {
-  background-color: var(--primary);
-  color: var(--on-primary);
+  text-wrap: balance;
 }
 
 @media (min-width: 768px) {

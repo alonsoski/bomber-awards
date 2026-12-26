@@ -41,7 +41,7 @@ export default function Header() {
 
         <div className="header__actions">
           <a href="#premios" className="header__vote-btn">
-            Votar Ahora
+            Ver Categorías
           </a>
 
           <button

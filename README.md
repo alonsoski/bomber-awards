@@ -1,16 +1,16 @@
 # Bomberitos Awards — The Flores Family
 
-Página web de los **Bomberitos Awards**: el paseo familiar de Año Nuevo, la gala en **Miami Rulo** y la votación de los premios meme. Hecha con **React + Vite** y CSS propio (sin frameworks de estilos).
+Página web de los **Bomberitos Awards**: el paseo familiar de Año Nuevo, la gala en **Miami Rulo** y la lista oficial de categorías. Hecha con **React + Vite** y CSS propio (sin frameworks de estilos).
 
 🔗 **Sitio publicado:** <https://alonsoski.github.io/bomber-awards/>
 
 ## Características
 
 - **Cuenta regresiva** en grande al inicio: días, horas, minutos y segundos para el **1 de enero a las 20:00** (hora local del dispositivo).
-- **Votación por categoría**: un voto por premio, con opción de cambiarlo o quitarlo. Los votos se guardan en `localStorage`.
+- **14 categorías oficiales** de los premios. Por ahora las tarjetas muestran solo la categoría (sin candidatos ni botones de voto).
 - **Diseño responsive** (móvil, tablet y escritorio) con la paleta negro y dorado original.
 - **Menú móvil** accesible: se cierra con `Escape` y al pulsar cualquier enlace.
-- **Accesibilidad**: estados `aria-pressed` en los botones de voto, contador con `role="status"`, foco visible y resumen del contador para lectores de pantalla.
+- **Accesibilidad**: foco visible y resumen de la cuenta regresiva para lectores de pantalla.
 
 ## Desarrollo local
 
@@ -30,8 +30,8 @@ npm run preview  # sirve dist/ en http://localhost:4173
 
 | Qué quieres cambiar | Dónde |
 | --- | --- |
+| Lista de categorías e íconos | `src/data/awards.js` |
 | Fecha y hora del contador | `TARGET_DATE` en `src/components/Countdown.jsx` |
-| Categorías, descripciones, íconos y nominados | `src/data/awards.js` |
 | Colores y tipografía (tokens) | `src/index.css` |
 | Estilos de las secciones | `src/App.css` |
 
@@ -45,9 +45,9 @@ public/favicon.png             Ícono del sitio
 src/
   assets/crest.png             Emblema oficial
   components/                  Header, Hero, Countdown, InfoStrip, Program, Venue, Awards, Footer, Icon
-  data/awards.js               Categorías y nominados
+  data/awards.js               Categorías oficiales
   utils/countdown.js           Cálculo del tiempo restante
-  App.jsx                      Estado de los votos y composición de la página
+  App.jsx                      Composición de la página
   App.css / index.css          Estilos
   main.jsx                     Punto de entrada
 index.html

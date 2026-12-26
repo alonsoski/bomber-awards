@@ -1,19 +1,24 @@
 :root {
   color-scheme: dark;
 
-  /* Paleta (tokens del diseño original) */
-  --primary: #f2ca50;
-  --on-primary: #3c2f00;
-  --primary-container: #d4af37;
-  --on-primary-container: #554300;
-  --secondary: #dac58d;
-  --surface: #131315;
-  --surface-container-lowest: #0e0e10;
-  --surface-container-low: #1b1b1d;
-  --on-surface: #e5e1e4;
-  --on-surface-rgb: 229, 225, 228;
-  --on-surface-variant: #d0c5af;
-  --outline: #99907c;
+  /* Paleta "rojo fuego" (antes dorada), con toques de naranja brasa */
+  --primary: #ff5a2e;
+  --primary-rgb: 255, 90, 46;
+  --ember: #ff9a3d;
+  --ember-rgb: 255, 154, 61;
+  --on-primary: #2b0905;
+  --primary-container: #ff6f3f;
+  --on-primary-container: #2b0905;
+  --secondary: #ffb06b;
+  --surface: #151011;
+  --surface-rgb: 21, 16, 17;
+  --surface-container-lowest: #0f0b0c;
+  --surface-container-low: #1d1516;
+  --surface-container-low-rgb: 29, 21, 22;
+  --on-surface: #f4eae7;
+  --on-surface-rgb: 244, 234, 231;
+  --on-surface-variant: #dbc5be;
+  --outline: #a58c85;
 
   /* Tipografía */
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;

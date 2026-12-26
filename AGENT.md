@@ -82,13 +82,15 @@ Secciones con id para anclas: `#inicio` (hero, incluye contador), `#paseo-gala`,
 
 ## 5. Diseño y estilos
 
-- **Tokens** en `src/index.css` (`:root`): `--primary #f2ca50`, `--on-primary #3c2f00`, `--primary-container #d4af37`, `--surface #131315`, `--on-surface #e5e1e4`, `--on-surface-rgb 229,225,228`, `--on-surface-variant #d0c5af`, `--outline #99907c`, `--surface-container-low #1b1b1d`. Se usan como `rgba(var(--on-surface-rgb), 0.03)` para fondos translúcidos.
+- **Tokens** en `src/index.css` (`:root`), **paleta «rojo fuego» con toques de naranja** (reemplazó a la dorada el 26-dic-2026 a pedido del usuario): `--primary #ff5a2e`, `--primary-rgb 255,90,46`, `--ember #ff9a3d` (naranja brasa para acentos), `--ember-rgb 255,154,61`, `--on-primary #2b0905`, `--primary-container #ff6f3f`, `--secondary #ffb06b`, `--surface #151011`, `--surface-rgb 21,16,17`, `--surface-container-low #1d1516`, `--surface-container-low-rgb 29,21,22`, `--on-surface #f4eae7`, `--on-surface-rgb 244,234,231`, `--on-surface-variant #dbc5be`, `--outline #a58c85`. Se usan como `rgba(var(--on-surface-rgb), 0.03)` para fondos translúcidos. **No volver a introducir colores dorados hardcodeados**: usar los tokens `--primary*` / `--ember*`. Los textos «alfombra dorada» y «negro y dorado» son contenido (no paleta) y se mantienen.
+  - Acentos naranja: segundo ícono de InfoStrip y de las tarjetas del Programa (`:nth-child(even)`), badge «Al mando de todo», gradiente del punto del badge del hero, anillos de los logos del header/footer, brillo del panel del contador y gradiente sutil del lema de AyC.
+  - Contador: dígitos con gradiente vertical naranja→rojo (`background-clip: text`, `-webkit-text-fill-color: transparent`) y `drop-shadow` rojo; sin `text-shadow`.
 - **Fuentes** (Google Fonts en `index.html`): Plus Jakarta Sans (display/headline/title/body) y Space Grotesk (labels/eyebrows). **Íconos:** Material Symbols Outlined por ligadura (requiere internet; si no carga, se ve el nombre de la ligadura).
 - **Idioma:** `lang="es"`; todo el texto visible en español.
 - **Contenedor:** `.container` máx. 1152px, padding lateral 24px. Tarjetas: `border-radius: 28px`, fondo `rgba(on-surface, 0.03–0.05)`, hover sutil.
 - **Breakpoints:** 640px (botón header, 4 columnas del contador), 768px (grillas de 2 columnas, títulos 36px), 900px (nav de escritorio visible, se oculta el botón de menú), 1024px (hero, sede y productora a 12 columnas).
 - **Logo del header/footer:** `favicon.png` (64×64) en círculo con `border-radius: 9999px`, `object-fit: cover` y fondo blanco (40 px en header, 28 px en footer). En el header usa ruta `${import.meta.env.BASE_URL}favicon.png` para respetar `base: './'`.
-- **Countdown responsive:** 2×2 en móvil (<640px), 4 columnas ≥640px; dígitos dorados `clamp(56px, 17vw, 84px)` / `clamp(64px, 8.4vw, 112px)`; panel con radial glow dorado y separadores de 1px.
+- **Countdown responsive:** 2×2 en móvil (<640px), 4 columnas ≥640px; dígitos con gradiente naranja→rojo `clamp(56px, 17vw, 84px)` / `clamp(64px, 8.4vw, 112px)`; panel con dos radial glow (rojo a la izquierda, naranja a la derecha) y separadores de 1px.
 - El emblema va en un círculo `background: var(--on-surface)` con `object-fit: contain; mix-blend-mode: multiply`.
 - No usar Tailwind; mantener CSS semántico con clases tipo BEM (`.award-card__title`).
 - `prefers-reduced-motion` desactiva el scroll suave.

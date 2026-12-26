@@ -970,6 +970,97 @@
   text-wrap: pretty;
 }
 
+.producer__team {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 28px;
+  background-color: rgba(var(--on-surface-rgb), 0.03);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.producer__team-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.producer__team-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(var(--on-surface-rgb), 0.07);
+}
+
+.producer__team-row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.producer__team-row:last-child {
+  padding-bottom: 0;
+}
+
+.producer__team-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--on-surface-variant);
+}
+
+.producer__team-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background-color: rgba(242, 202, 80, 0.14);
+  color: var(--primary);
+  font-family: var(--font-label);
+  font-size: 10px;
+  line-height: 16px;
+  letter-spacing: 0.8px;
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.producer__team-name {
+  font-family: var(--font-title);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--on-surface);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .producer__team {
+    padding: 20px;
+  }
+
+  .producer__team-row {
+    gap: 10px;
+  }
+
+  .producer__team-role {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .producer__team-name {
+    font-size: 14px;
+    line-height: 20px;
+    white-space: normal;
+  }
+}
+
 .producer__motto {
   padding: 18px 24px;
   border-left: 2px solid var(--primary);

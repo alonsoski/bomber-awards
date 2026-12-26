@@ -3,6 +3,16 @@ import Icon from './Icon.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 
+const TEAM = [
+  { role: 'Director Ejecutivo General', name: 'Alexi Flores', badge: 'Al mando de todo' },
+  { role: 'Director Ejecutivo General', name: 'Cristian Navarrete', badge: 'Al mando de todo' },
+  { role: 'Área técnica, diseño y comunicaciones', name: 'José Alonso' },
+  { role: 'Encargada de área audiovisual y redes sociales', name: 'Valentina Navarrete' },
+  { role: 'Iluminación y goma', name: 'Luis Mellado' },
+  { role: 'Alumno en práctica', name: 'David Flores' },
+  { role: 'Junior de los gerentes', name: 'Javier Flores' },
+];
+
 const PHOTOS = [
   {
     src: `${BASE}ayc1.jpeg`,
@@ -93,6 +103,21 @@ export default function Producer() {
               celebraciones de Fiestas Patrias—, regresamos con más entusiasmo, nuevas energías y la
               misma improvisación de siempre.
             </p>
+
+            <div className="producer__team">
+              <span className="eyebrow">Equipo de trabajo</span>
+              <dl className="producer__team-list">
+                {TEAM.map((member) => (
+                  <div key={member.name} className="producer__team-row">
+                    <dt className="producer__team-role">
+                      {member.role}
+                      {member.badge && <span className="producer__team-badge">{member.badge}</span>}
+                    </dt>
+                    <dd className="producer__team-name">{member.name}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
             <p className="producer__motto">
               La excelencia es nuestra meta; la improvisación, nuestra metodología.

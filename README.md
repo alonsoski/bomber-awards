@@ -9,7 +9,7 @@ Página web de los **Bomberitos Awards**: el paseo familiar de Año Nuevo, la ga
 - **Cuenta regresiva** en grande al inicio: días, horas, minutos y segundos para el **1 de enero a las 20:00** (hora local del dispositivo).
 - **Diseño responsive** (móvil, tablet y escritorio) con la paleta negro y dorado original.
 - **Logo circular** de Bomberitos Awards (`public/favicon.png`) en el header y el footer.
-- **Sección de la productora AyC** (Alexi y Cristian): logo `public/ayclogo.png`, descripción oficial y carrusel de 3 fotos (`public/ayc1.jpeg`, `ayc2.jpeg`, `ayc3.jpeg`) con flechas, puntos, teclado y swipe.
+- **Sección de la productora AyC** (Alexi y Cristian): logo `public/ayclogo.png`, descripción oficial, equipo de trabajo (dirección ejecutiva, áreas y practicante) y carrusel de 3 fotos (`public/ayc1.jpeg`, `ayc2.jpeg`, `ayc3.jpeg`) con flechas, puntos, teclado y swipe.
 - **Créditos**: producción y derechos reservados a nombre de AyC en el footer.
 - **Menú móvil** accesible: se cierra con `Escape` y al pulsar cualquier enlace.
 - **Accesibilidad**: foco visible y resumen de la cuenta regresiva para lectores de pantalla.

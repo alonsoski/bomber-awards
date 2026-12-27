@@ -9,6 +9,7 @@ const TEAM = [
   { role: 'Área técnica, diseño y comunicaciones', name: 'José Alonso' },
   { role: 'Encargada de área audiovisual y redes sociales', name: 'Valentina Navarrete' },
   { role: 'Iluminación y goma', name: 'Luis Mellado' },
+  { role: 'Entrevistas y farándula', name: 'Benjamín Pérez' },
   { role: 'Alumno en práctica', name: 'David Flores' },
   { role: 'Junior de los gerentes', name: 'Javier Flores' },
 ];
